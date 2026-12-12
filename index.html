@@ -142,6 +142,7 @@
   .venue{ font-size:18px; color:var(--ink); margin:0; font-weight:600; }
   body.light .venue{ color:#6d4a12; }
   .countdown{
+    display:inline-block; text-decoration:none; cursor:pointer;
     margin-top:16px; border:1px solid var(--panel-line); border-radius:999px;
     background:rgba(43,4,12,.45); color:var(--gold-soft); padding:9px 20px; font-size:15.5px;
     transition:background .3s, transform .15s;
@@ -478,7 +479,7 @@
   .last-page .countdown{ margin-top:14px; }
   /* add-to-calendar, sitting in the date part of the last page */
   .add-calendar{
-    display:inline-flex; align-items:center; gap:9px; min-height:52px;
+    display:inline-flex; align-items:center; gap:9px; min-height:52px; text-decoration:none;
     margin-top:16px; padding:13px 30px; border-radius:999px;
     border:1px solid #ecd28c; font-size:17px; font-weight:700;
     background:linear-gradient(180deg,#d3a94e,#96690f); color:#fff8e6;
@@ -782,12 +783,12 @@
 
       <p class="merged-label reveal" style="--rd:.2s">कहिले</p>
       <p class="date reveal" style="--rd:.28s">बुधबार, फाल्गुन १२ गते, २०८३</p>
-      <button class="countdown reveal" style="--rd:.36s" id="countdownBtn" type="button" aria-label="Add to Calendar"></button>
+      <a class="countdown reveal" style="--rd:.36s" id="countdownBtn" href="data:application/octet-stream;base64,QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL1NodWJoYVZpdmFoLy9JbnZpdGF0aW9uLy9ORQ0KQ0FMU0NBTEU6R1JFR09SSUFODQpNRVRIT0Q6UFVCTElTSA0KQkVHSU46VkVWRU5UDQpVSUQ6c2h1YmhhLXZpdmFoLTIwODMtZmFsZ3VuLTEyQGludml0YXRpb24NCkRUU1RBTVA6MjAyNjEyMTJUMDAwMDAwWg0KRFRTVEFSVDtWQUxVRT1EQVRFOjIwMjcwMjI0DQpEVEVORDtWQUxVRT1EQVRFOjIwMjcwMjI1DQpTVU1NQVJZOuCktuClgeCkrS3gpLXgpL/gpLXgpL7gpLkg4oCUIOCkuOClgeCknOCkv+CkpCDgpJbgpKHgpY3gpJXgpL4g4KSwIA0KIOCkpuClgOCkquCkv+CkleCkviDgpJPgpJ3gpL4NCkxPQ0FUSU9OOuCkuOCkv+CkpuCljeCkp+CkvuCksOCljeCkpSDgpJXgpJ/gpYfgpJxcLCDgpKfgpKjgpJfgpKLgpYANCkRFU0NSSVBUSU9OOuCkrOClgeCkp+CkrOCkvuCksFwsIOCkq+CkvuCksuCljeCkl+ClgeCkqCDgpafgpagg4KSX4KSk4KWHXCwgDQog4KWo4KWm4KWu4KWpIOKAlCDgpLjgpY3gpKXgpL7gpKg6IOCkuOCkv+CkpuCljeCkp+CkvuCksOCljeCkpSDgpJXgpJ/gpYfgpJwNCiBcLCDgpKfgpKjgpJfgpKLgpYANClNUQVRVUzpDT05GSVJNRUQNCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==" aria-label="Add to Calendar"></a>
       <br>
-      <button class="add-calendar reveal" style="--rd:.44s" id="addCalendarBtn" type="button">
+      <a class="add-calendar reveal" style="--rd:.44s" id="addCalendarBtn" href="data:application/octet-stream;base64,QkVHSU46VkNBTEVOREFSDQpWRVJTSU9OOjIuMA0KUFJPRElEOi0vL1NodWJoYVZpdmFoLy9JbnZpdGF0aW9uLy9ORQ0KQ0FMU0NBTEU6R1JFR09SSUFODQpNRVRIT0Q6UFVCTElTSA0KQkVHSU46VkVWRU5UDQpVSUQ6c2h1YmhhLXZpdmFoLTIwODMtZmFsZ3VuLTEyQGludml0YXRpb24NCkRUU1RBTVA6MjAyNjEyMTJUMDAwMDAwWg0KRFRTVEFSVDtWQUxVRT1EQVRFOjIwMjcwMjI0DQpEVEVORDtWQUxVRT1EQVRFOjIwMjcwMjI1DQpTVU1NQVJZOuCktuClgeCkrS3gpLXgpL/gpLXgpL7gpLkg4oCUIOCkuOClgeCknOCkv+CkpCDgpJbgpKHgpY3gpJXgpL4g4KSwIA0KIOCkpuClgOCkquCkv+CkleCkviDgpJPgpJ3gpL4NCkxPQ0FUSU9OOuCkuOCkv+CkpuCljeCkp+CkvuCksOCljeCkpSDgpJXgpJ/gpYfgpJxcLCDgpKfgpKjgpJfgpKLgpYANCkRFU0NSSVBUSU9OOuCkrOClgeCkp+CkrOCkvuCksFwsIOCkq+CkvuCksuCljeCkl+ClgeCkqCDgpafgpagg4KSX4KSk4KWHXCwgDQog4KWo4KWm4KWu4KWpIOKAlCDgpLjgpY3gpKXgpL7gpKg6IOCkuOCkv+CkpuCljeCkp+CkvuCksOCljeCkpSDgpJXgpJ/gpYfgpJwNCiBcLCDgpKfgpKjgpJfgpKLgpYANClNUQVRVUzpDT05GSVJNRUQNCkVORDpWRVZFTlQNCkVORDpWQ0FMRU5EQVINCg==">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v6M9 16h6"/></svg>
         Add to Calendar
-      </button>
+      </a>
 
       <div class="divider last-divider reveal" style="--rd:.54s" aria-hidden="true"><i></i></div>
 
@@ -1131,52 +1132,34 @@
   })();
 
   /* ---- add to calendar: one tap opens the guest's own calendar ----
-     No choice sheet. On Android the Google Calendar link opens the
-     calendar app with the day already filled in; on iPhone, iPad,
-     Mac and computer the .ics file is handed straight to the
-     device's default calendar app (Apple Calendar, Outlook, ...),
-     which shows the day ready to save. All-day, no invented time. */
-  var ics = [
-    "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ShubhaVivah//Invitation//NE",
-    "BEGIN:VEVENT",
-    "UID:shubha-vivah-2083-falgun-12@invitation",
-    "DTSTAMP:20261212T000000Z",
-    "DTSTART;VALUE=DATE:20270224",
-    "DTEND;VALUE=DATE:20270225",
-    "SUMMARY:शुभ-विवाह — सुजित खड्का र दीपिका ओझा",
-    "LOCATION:सिद्धार्थ कटेज\\, धनगढी",
-    "DESCRIPTION:बुधबार\\, फाल्गुन १२ गते\\, २०८३ — स्थान: सिद्धार्थ कटेज\\, धनगढी",
-    "END:VEVENT","END:VCALENDAR"
-  ].join("\r\n");
-  var icsUrl;
-  try {
-    icsUrl = URL.createObjectURL(
-      new Blob([ics], { type:"text/calendar;charset=utf-8" }));
-  } catch (e) {
-    icsUrl = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
-  }
+     No choice sheet, and these are REAL links, not script-made ones:
+     a generated blob: file and script-driven navigation are silently
+     blocked inside app frames and in-app browsers, so the tap looked
+     dead. A plain link tap is never blocked.
+       Android phone/tablet: the Google Calendar link opens the
+         calendar app with the day already filled in.
+       iPhone, iPad, Mac and computer: the real .ics file in assets/
+         is handed to the device's default calendar app (Apple
+         Calendar, Outlook, ...), which shows the day ready to save.
+     All-day, no invented time. When the invitation itself is shown
+     inside another app's frame, the link opens in a new tab so the
+     calendar is not trapped (and refused) inside that frame; opened
+     as its own page, it stays in the same tab, which is how phones
+     hand the day straight to their calendar app. */
   var googleCalUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE"
     + "&text=" + encodeURIComponent("शुभ-विवाह — सुजित खड्का र दीपिका ओझा")
     + "&dates=20270224/20270225"
     + "&details=" + encodeURIComponent("बुधबार, फाल्गुन १२ गते, २०८३ — स्थान: सिद्धार्थ कटेज, धनगढी")
     + "&location=" + encodeURIComponent("सिद्धार्थ कटेज, धनगढी");
-  function openDefaultCalendar(){
-    if (/Android/i.test(navigator.userAgent)) {
-      window.location.assign(googleCalUrl);
-      return;
-    }
-    /* no download attribute: iOS hands the file to Calendar itself
-       and shows the day ready to add, instead of saving a file */
-    toast("क्यालेन्डर खुल्दैछ");
-    var a = document.createElement("a");
-    a.href = icsUrl;
-    a.rel = "noopener";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  }
-  $("countdownBtn").addEventListener("click", openDefaultCalendar);
-  $("addCalendarBtn").addEventListener("click", openDefaultCalendar);
+  var embedded = false;
+  try { embedded = window.self !== window.top; } catch (e) { embedded = true; }
+  ["countdownBtn", "addCalendarBtn"].forEach(function(id){
+    var link = $(id);
+    if (!link) return;
+    if (/Android/i.test(navigator.userAgent)) link.href = googleCalUrl;
+    if (embedded) { link.target = "_blank"; link.rel = "noopener"; }
+    link.addEventListener("click", function(){ toast("क्यालेन्डर खुल्दैछ"); });
+  });
 
 })();
 </script>
