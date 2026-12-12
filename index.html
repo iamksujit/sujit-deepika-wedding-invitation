@@ -535,60 +535,6 @@
   body:not(.light) .map-actions a.ghost{ background:rgba(43,4,12,.45); color:var(--gold-soft); }
   .map-actions svg{ width:16px; height:16px; stroke:currentColor; }
 
-  /* ---------- add-to-calendar sheet ----------
-     Tapping Add to Calendar always answers on the page itself with
-     this small sheet: a Google Calendar link that opens ready to
-     save, and the calendar file as a direct link. A silent file
-     download alone is swallowed by many phone browsers, so the
-     tap looked like it did nothing. */
-  .add-calendar, .countdown{ position:relative; z-index:3; touch-action:manipulation; }
-  .cal-sheet{
-    position:fixed; inset:0; z-index:90; display:flex; align-items:flex-end; justify-content:center;
-    background:rgba(43,4,12,.55); padding:16px;
-    padding-bottom:calc(16px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
-    opacity:0; transition:opacity .3s ease;
-  }
-  .cal-sheet[hidden]{ display:none; }
-  .cal-sheet.show{ opacity:1; }
-  .cal-box{
-    width:min(440px,100%); text-align:center;
-    background:linear-gradient(180deg,#fffaf0,#f8efdb); color:#5d0a18;
-    border:1px solid var(--gold); border-radius:16px; padding:22px 20px 18px;
-    box-shadow:0 24px 60px rgba(0,0,0,.5);
-    transform:translateY(18px); transition:transform .35s cubic-bezier(.22,.8,.32,1);
-  }
-  body:not(.light) .cal-box{
-    background:linear-gradient(180deg,#6d0d20,#4a0813); color:var(--ink);
-  }
-  .cal-sheet.show .cal-box{ transform:none; }
-  .cal-box h2{
-    font-family:"Noto Serif Devanagari",Georgia,serif; font-size:21px; font-weight:700;
-    margin:0 0 4px; color:#8a0f2b;
-  }
-  body:not(.light) .cal-box h2{ color:var(--gold-soft); }
-  .cal-when{ font-size:15.5px; margin:0 0 16px; color:#7a4a1e; }
-  body:not(.light) .cal-when{ color:var(--ink-soft); }
-  .cal-options{ display:grid; gap:10px; }
-  .cal-options a{
-    display:flex; align-items:center; justify-content:center; gap:9px; min-height:54px;
-    padding:13px 22px; border-radius:999px; text-decoration:none;
-    border:1px solid #ecd28c; font-size:16.5px; font-weight:700;
-    background:linear-gradient(180deg,#d3a94e,#96690f); color:#fff8e6;
-    box-shadow:0 10px 24px rgba(93,10,24,.3); touch-action:manipulation;
-    transition:transform .15s, box-shadow .3s;
-  }
-  .cal-options a:active{ transform:scale(.97); }
-  .cal-options a.ghost{
-    background:rgba(255,250,240,.65); color:#8a0f2b; border-color:var(--gold); box-shadow:none;
-  }
-  body:not(.light) .cal-options a.ghost{ background:rgba(43,4,12,.45); color:var(--gold-soft); }
-  .cal-options svg{ width:19px; height:19px; stroke:currentColor; flex:none; }
-  .cal-close{
-    margin-top:12px; min-height:46px; padding:10px 26px; border-radius:999px;
-    background:transparent; border:1px solid var(--panel-line);
-    color:#7a4a1e; font-size:15.5px; font-weight:600;
-  }
-  body:not(.light) .cal-close{ color:var(--ink-soft); }
   /* gentle reveal as the last page comes into view */
   .last-page .reveal{ opacity:0; transform:translateY(18px); transition:opacity .9s ease, transform .9s cubic-bezier(.22,.8,.32,1); transition-delay:var(--rd,0s); }
   .last-page.in .reveal{ opacity:1; transform:none; }
@@ -706,7 +652,6 @@
     .last-page .date{ font-size:clamp(24px,3.2vw,32px); }
     .venue-line{ font-size:21px; }
     .merged-label{ font-size:15px; }
-    .cal-sheet{ align-items:center; }
   }
   @media (hover:hover) and (pointer:fine){
     .envelope:hover .env-seal{ filter:brightness(1.07); }
@@ -860,25 +805,6 @@
     </div>
   </section>
 </main>
-
-<!-- ======== add-to-calendar sheet ======== -->
-<div class="cal-sheet" id="calSheet" hidden role="dialog" aria-modal="true" aria-labelledby="calTitle">
-  <div class="cal-box">
-    <h2 id="calTitle">Add to Calendar</h2>
-    <p class="cal-when">बुधबार, फाल्गुन १२ गते, २०८३ · सिद्धार्थ कटेज, धनगढी</p>
-    <div class="cal-options">
-      <a id="googleCalLink" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E0%A4%B6%E0%A5%81%E0%A4%AD-%E0%A4%B5%E0%A4%BF%E0%A4%B5%E0%A4%BE%E0%A4%B9%20%E2%80%94%20%E0%A4%B8%E0%A5%81%E0%A4%9C%E0%A4%BF%E0%A4%A4%20%E0%A4%96%E0%A4%A1%E0%A5%8D%E0%A4%95%E0%A4%BE%20%E0%A4%B0%20%E0%A4%A6%E0%A5%80%E0%A4%AA%E0%A4%BF%E0%A4%95%E0%A4%BE%20%E0%A4%93%E0%A4%9D%E0%A4%BE&amp;dates=20270224/20270225&amp;details=%E0%A4%AC%E0%A5%81%E0%A4%A7%E0%A4%AC%E0%A4%BE%E0%A4%B0%2C%20%E0%A4%AB%E0%A4%BE%E0%A4%B2%E0%A5%8D%E0%A4%97%E0%A5%81%E0%A4%A8%20%E0%A5%A7%E0%A5%A8%20%E0%A4%97%E0%A4%A4%E0%A5%87%2C%20%E0%A5%A8%E0%A5%A6%E0%A5%A9%20%E2%80%94%20%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%BE%E0%A4%A8%3A%20%E0%A4%B8%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5%20%E0%A4%95%E0%A4%9F%E0%A5%87%E0%A4%9C%2C%20%E0%A4%A7%E0%A4%A8%E0%A4%97%E0%A4%A2%E0%A5%80&amp;location=%E0%A4%B8%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%A5%20%E0%A4%95%E0%A4%9F%E0%A5%87%E0%A4%9C%2C%20%E0%A4%A7%E0%A4%A8%E0%A4%97%E0%A4%A2%E0%A5%80" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M12 13v6M9 16h6"/></svg>
-        Google Calendar
-      </a>
-      <a id="icsLink" class="ghost" href="#" download="shubha-vivah.ics">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
-        Apple / Other Calendar
-      </a>
-    </div>
-    <button class="cal-close" id="calClose" type="button">बन्द गर्नुहोस्</button>
-  </div>
-</div>
 
 <div class="petals" id="petals" aria-hidden="true"></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1204,12 +1130,12 @@
     else btn.textContent = "शुभ दिन सम्पन्न भइसक्यो";
   })();
 
-  /* ---- add to calendar (all-day, no invented time) ----
-     The tap opens the sheet on the page, so it always visibly
-     responds. Google Calendar is a plain link that opens with the
-     day already filled in; the .ics file is a direct link the
-     guest taps themselves, not a silent scripted download, which
-     many phone browsers swallow without showing anything. */
+  /* ---- add to calendar: one tap opens the guest's own calendar ----
+     No choice sheet. On Android the Google Calendar link opens the
+     calendar app with the day already filled in; on iPhone, iPad,
+     Mac and computer the .ics file is handed straight to the
+     device's default calendar app (Apple Calendar, Outlook, ...),
+     which shows the day ready to save. All-day, no invented time. */
   var ics = [
     "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//ShubhaVivah//Invitation//NE",
     "BEGIN:VEVENT",
@@ -1222,42 +1148,35 @@
     "DESCRIPTION:बुधबार\\, फाल्गुन १२ गते\\, २०८३ — स्थान: सिद्धार्थ कटेज\\, धनगढी",
     "END:VEVENT","END:VCALENDAR"
   ].join("\r\n");
+  var icsUrl;
   try {
-    $("icsLink").href = URL.createObjectURL(
+    icsUrl = URL.createObjectURL(
       new Blob([ics], { type:"text/calendar;charset=utf-8" }));
   } catch (e) {
-    $("icsLink").href = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
+    icsUrl = "data:text/calendar;charset=utf-8," + encodeURIComponent(ics);
   }
-  var calSheet = $("calSheet"), calReturnFocus = null;
-  function openCalSheet(fromBtn){
-    calReturnFocus = fromBtn || null;
-    calSheet.hidden = false;
-    void calSheet.offsetWidth; /* let the sheet paint before it rises */
-    calSheet.classList.add("show");
-    $("googleCalLink").focus();
+  var googleCalUrl = "https://calendar.google.com/calendar/render?action=TEMPLATE"
+    + "&text=" + encodeURIComponent("शुभ-विवाह — सुजित खड्का र दीपिका ओझा")
+    + "&dates=20270224/20270225"
+    + "&details=" + encodeURIComponent("बुधबार, फाल्गुन १२ गते, २०८३ — स्थान: सिद्धार्थ कटेज, धनगढी")
+    + "&location=" + encodeURIComponent("सिद्धार्थ कटेज, धनगढी");
+  function openDefaultCalendar(){
+    if (/Android/i.test(navigator.userAgent)) {
+      window.location.assign(googleCalUrl);
+      return;
+    }
+    /* no download attribute: iOS hands the file to Calendar itself
+       and shows the day ready to add, instead of saving a file */
+    toast("क्यालेन्डर खुल्दैछ");
+    var a = document.createElement("a");
+    a.href = icsUrl;
+    a.rel = "noopener";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
   }
-  function closeCalSheet(){
-    calSheet.classList.remove("show");
-    setTimeout(function(){ calSheet.hidden = true; }, 300);
-    if (calReturnFocus) calReturnFocus.focus();
-  }
-  $("countdownBtn").addEventListener("click", function(){ openCalSheet(this); });
-  $("addCalendarBtn").addEventListener("click", function(){ openCalSheet(this); });
-  $("calClose").addEventListener("click", closeCalSheet);
-  calSheet.addEventListener("click", function(e){
-    if (e.target === calSheet) closeCalSheet();
-  });
-  document.addEventListener("keydown", function(e){
-    if (e.key === "Escape" && !calSheet.hidden) closeCalSheet();
-  });
-  $("googleCalLink").addEventListener("click", function(){
-    toast("Google Calendar खुल्दैछ");
-    closeCalSheet();
-  });
-  $("icsLink").addEventListener("click", function(){
-    toast("क्यालेन्डरका लागि फाइल तयार भयो");
-    closeCalSheet();
-  });
+  $("countdownBtn").addEventListener("click", openDefaultCalendar);
+  $("addCalendarBtn").addEventListener("click", openDefaultCalendar);
 
 })();
 </script>
